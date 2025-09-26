@@ -126,18 +126,22 @@
   .result-card {
     @apply bg-card border border-border rounded-lg p-4 mt-4;
     @apply shadow-[var(--shadow-card)];
+    @apply text-foreground; /* Ensure text is always dark/readable */
   }
 
   .result-success {
-    @apply bg-[hsl(var(--success-light))] border-success text-success-foreground;
+    @apply bg-[hsl(var(--success-light))] border-success;
+    color: hsl(var(--foreground)) !important; /* Force black text */
   }
 
   .result-warning {
-    @apply bg-[hsl(var(--warning)/0.1)] border-warning text-warning-foreground;
+    @apply bg-[hsl(var(--warning)/0.1)] border-warning;
+    color: hsl(var(--foreground)) !important; /* Force black text */
   }
 
   .result-error {
-    @apply bg-[hsl(var(--error)/0.1)] border-error text-error-foreground;
+    @apply bg-[hsl(var(--error)/0.1)] border-error;
+    color: hsl(var(--foreground)) !important; /* Force black text */
   }
 
   /* AdSense placeholders */
