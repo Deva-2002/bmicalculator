@@ -68,28 +68,43 @@ const FFMICalculator = () => {
   };
 
   const calculateFFMI = () => {
-    if (!validateInputs()) return;
+    console.log('FFMI Calculate button clicked');
+    console.log('Height:', height, 'Weight:', weight, 'Body Fat:', bodyFat);
+    
+    if (!validateInputs()) {
+      console.log('FFMI Validation failed');
+      return;
+    }
 
     const heightInM = parseFloat(height) / 100; // Convert cm to meters
     const weightInKg = parseFloat(weight);
     const bodyFatPercentage = parseFloat(bodyFat);
     
+    console.log('FFMI inputs - Height in meters:', heightInM, 'Weight in kg:', weightInKg, 'Body fat %:', bodyFatPercentage);
+    
     // Calculate lean mass
     const leanMass = weightInKg * (1 - bodyFatPercentage / 100);
+    console.log('Lean mass:', leanMass);
     
     // Calculate FFMI
     const ffmi = leanMass / (heightInM * heightInM);
+    console.log('Raw FFMI:', ffmi);
     
     // Calculate adjusted FFMI (normalized to 1.8m height)
     const adjustedFFMI = ffmi + 6.1 * (1.8 - heightInM);
+    console.log('Adjusted FFMI:', adjustedFFMI);
     
     const categoryData = getFFMICategory(adjustedFFMI);
+    console.log('FFMI Category data:', categoryData);
     
-    setResult({
+    const resultData = {
       ffmi: Math.round(ffmi * 10) / 10,
       adjustedFFMI: Math.round(adjustedFFMI * 10) / 10,
       ...categoryData
-    });
+    };
+    
+    console.log('Setting FFMI result:', resultData);
+    setResult(resultData);
   };
 
   return (

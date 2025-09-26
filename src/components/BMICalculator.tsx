@@ -57,18 +57,31 @@ const BMICalculator = () => {
   };
 
   const calculateBMI = () => {
-    if (!validateInputs()) return;
+    console.log('BMI Calculate button clicked');
+    console.log('Height:', height, 'Weight:', weight);
+    
+    if (!validateInputs()) {
+      console.log('Validation failed');
+      return;
+    }
 
     const heightInM = parseFloat(height) / 100; // Convert cm to meters
     const weightInKg = parseFloat(weight);
+    console.log('Height in meters:', heightInM, 'Weight in kg:', weightInKg);
+    
     const bmi = weightInKg / (heightInM * heightInM);
+    console.log('Calculated BMI:', bmi);
     
     const categoryData = getBMICategory(bmi);
+    console.log('Category data:', categoryData);
     
-    setResult({
+    const resultData = {
       bmi: Math.round(bmi * 10) / 10,
       ...categoryData
-    });
+    };
+    
+    console.log('Setting result:', resultData);
+    setResult(resultData);
   };
 
   return (
