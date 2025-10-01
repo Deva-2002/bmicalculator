@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 interface AdBannerProps {
   position: 'top' | 'middle' | 'bottom' | 'sidebar';
@@ -17,40 +17,48 @@ const AdBanner: React.FC<AdBannerProps> = ({ position, size = 'medium' }) => {
     }
   };
 
-  const getAdContent = () => {
+  const getAdSlot = () => {
     switch (position) {
       case 'top':
-        return 'Header Ad Banner (728x90 Leaderboard)';
+        return '1234567890'; // Replace with your AdSense slot ID
       case 'middle':
-        return 'Content Ad Banner (300x250 Rectangle)';
+        return '2345678901';
       case 'bottom':
-        return 'Footer Ad Banner (728x90 Leaderboard)';
+        return '3456789012';
       case 'sidebar':
-        return 'Sidebar Ad (300x600 Half Page)';
+        return '4567890123';
       default:
-        return 'Ad Banner Placeholder';
+        return '1234567890';
     }
   };
 
+  useEffect(() => {
+  try {
+    // Tell TypeScript that adsbygoogle exists on window
+    (window as any).adsbygoogle = (window as any).adsbygoogle || [];
+    (window as any).adsbygoogle.push({});
+  } catch (e) {
+    console.error('Adsense error:', e);
+  }
+}, [position]);
+
+
   return (
     <div className={`ad-banner ${getSizeClasses()}`} id={`ad-${position}`}>
-      <div className="text-sm font-medium opacity-60">{getAdContent()}</div>
+      <div className="text-sm font-medium opacity-60">
+        AdSense Placement: {position}
+      </div>
       <div className="text-xs opacity-40 mt-1">AdSense placement ready</div>
-      
-      {/* AdSense code will replace this content */}
-      {/* Example AdSense integration:
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_PUBLISHER_ID"
-        crossOrigin="anonymous"></script>
-      <ins className="adsbygoogle"
-        style={{display:'block'}}
-        data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
-        data-ad-slot="YOUR_AD_SLOT"
+
+      {/* AdSense ad unit */}
+      <ins
+        className="adsbygoogle"
+        style={{ display: 'block' }}
+        data-ad-client="ca-pub-4979929707592921" // Replace with your publisher ID
+        data-ad-slot={getAdSlot()}
         data-ad-format="auto"
-        data-full-width-responsive="true"></ins>
-      <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-      */}
+        data-full-width-responsive="true"
+      ></ins>
     </div>
   );
 };
