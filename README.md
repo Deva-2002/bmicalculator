@@ -1,73 +1,98 @@
-# Welcome to your Lovable project
+# BMI + FFMI Calculator (React)
 
-## Project info
+A small, lightweight React app that calculates **Body Mass Index (BMI)** and **Fat-Free Mass Index (FFMI)** from user inputs. Perfect for quick body composition checks during workouts or coaching sessions.
 
-**URL**: https://lovable.dev/projects/6f85c6ac-7ec3-4fa4-822b-a6d0e99980e3
+---
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+* Calculate **BMI** from weight and height.
+* Calculate **FFMI** using weight, height, and body fat percentage (body fat optional — if not provided, FFMI will not be calculated).
+* Simple, responsive UI built with React.
+* Input validation and friendly error messages.
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/6f85c6ac-7ec3-4fa4-822b-a6d0e99980e3) and start prompting.
+## Formulae
 
-Changes made via Lovable will be committed automatically to this repo.
+* **BMI** = weight (kg) / (height (m))²
+* **FFMI** = lean mass (kg) / (height (m))²
 
-**Use your preferred IDE**
+  * where lean mass = weight × (1 − body fat fraction)
+  * Optionally you may apply a height correction (commonly used):
+    `FFMI_adj = FFMI + 6.3 × (1.8 − height(m))`
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+> Note: The app displays the unadjusted FFMI by default and shows the formula used.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+---
 
-Follow these steps:
+## Demo
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+Enter your weight (kg), height (cm), and body fat (%) to see your BMI and FFMI instantly.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+---
 
-# Step 3: Install the necessary dependencies.
-npm i
+## Installation
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+# clone the repo
+git clone <repo-url>
+cd bmi-ffmi-calculator
+
+# install dependencies
+npm install
+
+# start dev server
+npm start
 ```
 
-**Edit a file directly in GitHub**
+The app runs at `http://localhost:3000` by default.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+---
 
-**Use GitHub Codespaces**
+## Usage
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+1. Enter weight in kilograms (kg).
+2. Enter height in centimeters (cm).
+3. Optionally enter body fat percentage (e.g. `18` for 18%).
+4. Click **Calculate** (or results may update live).
 
-## What technologies are used for this project?
+The app shows:
 
-This project is built with:
+* BMI value and rough category (Underweight / Normal / Overweight / Obese).
+* FFMI value (if body fat provided) and an explanation of what it means.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+---
 
-## How can I deploy this project?
+## Development
 
-Simply open [Lovable](https://lovable.dev/projects/6f85c6ac-7ec3-4fa4-822b-a6d0e99980e3) and click on Share -> Publish.
+* Built with React (Create React App / Vite — whichever you prefer).
+* Components are small and reusable; feel free to add unit toggles (lb/in) or charts.
 
-## Can I connect a custom domain to my Lovable project?
+Recommended improvements:
 
-Yes, you can!
+* Add unit switcher (imperial/metric).
+* Persist history to localStorage.
+* Add accessibility improvements and keyboard support.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+---
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Contributing
+
+PRs welcome. Please:
+
+1. Fork the repo
+2. Create a feature branch
+3. Open a PR with a clear description
+
+---
+
+## License
+
+MIT
+
+---
+
+## Author
+
+Created by you — feel free to update the author field.
